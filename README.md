@@ -15,7 +15,7 @@ telefone com link de WhatsApp, e-mail, foto do acervo (quando existe) e foto 3×
 | Campo | Fonte |
 |---|---|
 | nome, cargo, promotoria, entrância, circunscrição | Quadro Geral de Membros (portal MPPE, 4 telas de 18/11/2026) |
-| telefone + WhatsApp | AMPPE 2026 (558 registros), com a Corregedoria-Geral como fallback; os 11 empossados de 19/11/2026, os 3 permutantes de 06/10/2026 e o permutante de 17/08/2026 vêm dos overlays `contatos_2026-11-24.json` e `contatos_2026-11-25.json` (contatos conferidos pelo titular; o mesmo overlay corrige a matrícula de quem a fonte de contato não trouxe) |
+| telefone + WhatsApp | AMPPE 2026 (558 registros), com a Corregedoria-Geral como fallback; os 11 empossados de 19/11/2026 vêm do Diretório de contatos da posse (MPPE/Gestão de Pessoas, 19/11/2026 — matrícula, promotoria, telefone e foto), aplicado pelo overlay `contatos_2026-11-25.json`; os permutantes de 06/10/2026 e de 17/08/2026 também entram por overlay (o mesmo overlay corrige a matrícula de quem a fonte de contato não trouxe) |
 | e-mail | export do diretório de usuários MPPE (30/01/2026, 469 registros) |
 | nascimento, antiguidade, carreira | listas de antiguidade do CSMP (data-base 14/10/2026) |
 | `foto` | acervo Bublup + caderno do Evernote — `fotos/<id>.jpg` |
@@ -68,9 +68,11 @@ para o placeholder (nada de imagem quebrada).
 
 - 470 membros (não 544 cargos: 74 estão vagos)
 - 469 com telefone; 469 com link de WhatsApp; 451 com e-mail
-- 41 com foto do acervo (9 do Bublup + 32 do caderno do Evernote); os demais mostram as iniciais no avatar
-- 7 telefones marcados **não confirmados** (6 com número repetido em mais de um cadastro na fonte +
-  1 empossado cuja atribuição do contato é só pela contagem da lista)
+- 51 com foto do acervo (9 do Bublup + 32 do caderno do Evernote + 10 do diretório da posse de 19/11/2026; JÉSSICA DE JESUS ALMEIDA é a única dos 11 sem foto no material); os demais mostram as iniciais no avatar
+- 11 telefones marcados **não confirmados** (6 com número repetido em mais de um cadastro na fonte +
+  5 empossados cujo contato o diretório da posse assinala com asterisco, por ter sido atribuído a partir de
+  apelido/nome abreviado: Ozenilda da Conceição Neves, Jéssica de Jesus Almeida, Francisco Heriberto Araújo
+  Pereira Neto, Jéssica Louise Bezerra Varela e Tamara Lopes de Moraes Chezzi)
 - 1 sem telefone — PAULO BARBOSA DE ALMEIDA FILHO (4º PJ de Serra Talhada, permuta MPAL→MPPE em 06/10/2026):
   não consta do AMPPE de ago/2026, da Corregedoria (31/08/2026), do export de janeiro nem dos Contatos Google;
   os 11 empossados em 19/11/2026 e os demais permutantes entraram pelos overlays de entrada + de contatos

@@ -1,38 +1,104 @@
 {
-  "charles-hamilton-dos-santos-lima": {
-    "inicioCargo": "26/04/2016",
-    "ato": "Promoção por M",
-    "portaria": "1025/2016",
-    "_fonte": "ficha do próprio membro no vault (Membros/Charles_Hamilton_dos_Santos_Lima.md): posse como Procurador de Justiça em 27/04/2016, provimento de 26/04/2016, Portaria 1025/2016"
-  },
-  "liliane-jubert-gouveia-finizola-da-cunha": {
-    "_fonte": "sem correspondência confiável na lista de 14/10/2026 (lista traz LILIANE JUBERT DA CRUZ GOUVEIA; grafias divergem em CRUZ/FINIZOLA) — mantido sem antiguidade"
-  },
-  "delane-barros-de-arruda-mendonca": {
-    "_fonte": "sem correspondência confiável na lista de 14/10/2026 (lista traz DELANE BARROS MENDONCA CARNEIRO; grafias divergem em ARRUDA/CARNEIRO) — mantido sem antiguidade"
-  },
-  "lucas-ramos-carvalho": {
-    "inicioCargo": "06/10/2026",
-    "ato": "Permuta",
-    "portaria": "3.356/2026",
-    "_fonte": "ficha do vault (Membros/Lucas_Ramos_Carvalho): 'Provimento: Permuta nacional (MPSE → MPPE), Portaria PGJ nº 3.356/2026, DOE de 06/10/2026' — a ficha usa o layout novo, sem o bloco 'Quadro Geral OFICIAL' que o enrich lê"
-  },
-  "simone-duarte-doca": {
-    "inicioCargo": "19/10/2026",
-    "ato": "Permuta",
-    "portaria": "3.355/2026",
-    "_fonte": "ficha do vault (Membros/Simone_Duarte_Doca): 'em exercício pleno desde 19/10/2026', Portaria PGJ nº 3.355/2026, DOE de 06/10/2026 — a ficha usa o layout novo, sem o bloco 'Quadro Geral OFICIAL' que o enrich lê"
-  },
-  "iranildo-lima-da-costa-junior": {
-    "inicioCargo": "19/10/2026",
-    "ato": "Permuta (exercício pleno em Arcoverde)",
-    "portaria": "3.422/2026",
-    "_fonte": "Portaria PGJ nº 2.719/2026 (14/08/2026) integrou o membro por permuta nacional e atribuiu exercício em Araripina; a Portaria PGJ nº 3.422/2026 (07/10/2026, DOE de 08/10/2026) dispensou de Araripina e designou para o 3º PJ de Arcoverde a partir de 19/10/2026"
-  },
-  "paulo-barbosa-de-almeida-filho": {
-    "inicioCargo": "19/10/2026",
-    "ato": "Permuta (exercício pleno em Serra Talhada)",
-    "portaria": "3.429/2026",
-    "_fonte": "Portaria PGJ nº 3.358/2026 (05/10/2026) integrou o membro por permuta nacional e o colocou à disposição do Gabinete do PGJ; a Portaria PGJ nº 3.429/2026 (07/10/2026, DOE de 08/10/2026) designou o exercício pleno no 4º PJ de Serra Talhada a partir de 19/10/2026"
-  }
+ "charles-hamilton-dos-santos-lima": {
+  "inicioCargo": "26/04/2016",
+  "ato": "Promoção por M",
+  "portaria": "1025/2016",
+  "_fonte": "ficha do próprio membro no vault (Membros/Charles_Hamilton_dos_Santos_Lima.md): posse como Procurador de Justiça em 27/04/2016, provimento de 26/04/2016, Portaria 1025/2016"
+ },
+ "liliane-jubert-gouveia-finizola-da-cunha": {
+  "_fonte": "sem correspondência confiável na lista de 14/10/2026 (lista traz LILIANE JUBERT DA CRUZ GOUVEIA; grafias divergem em CRUZ/FINIZOLA) — mantido sem antiguidade"
+ },
+ "delane-barros-de-arruda-mendonca": {
+  "_fonte": "sem correspondência confiável na lista de 14/10/2026 (lista traz DELANE BARROS MENDONCA CARNEIRO; grafias divergem em ARRUDA/CARNEIRO) — mantido sem antiguidade"
+ },
+ "lucas-ramos-carvalho": {
+  "inicioCargo": "06/10/2026",
+  "ato": "Permuta",
+  "portaria": "3.356/2026",
+  "_fonte": "ficha do vault (Membros/Lucas_Ramos_Carvalho): 'Provimento: Permuta nacional (MPSE → MPPE), Portaria PGJ nº 3.356/2026, DOE de 06/10/2026' — a ficha usa o layout novo, sem o bloco 'Quadro Geral OFICIAL' que o enrich lê"
+ },
+ "simone-duarte-doca": {
+  "inicioCargo": "19/10/2026",
+  "ato": "Permuta",
+  "portaria": "3.355/2026",
+  "_fonte": "ficha do vault (Membros/Simone_Duarte_Doca): 'em exercício pleno desde 19/10/2026', Portaria PGJ nº 3.355/2026, DOE de 06/10/2026 — a ficha usa o layout novo, sem o bloco 'Quadro Geral OFICIAL' que o enrich lê"
+ },
+ "iranildo-lima-da-costa-junior": {
+  "inicioCargo": "19/10/2026",
+  "ato": "Permuta (exercício pleno em Arcoverde)",
+  "portaria": "3.422/2026",
+  "_fonte": "Portaria PGJ nº 2.719/2026 (14/08/2026) integrou o membro por permuta nacional e atribuiu exercício em Araripina; a Portaria PGJ nº 3.422/2026 (07/10/2026, DOE de 08/10/2026) dispensou de Araripina e designou para o 3º PJ de Arcoverde a partir de 19/10/2026"
+ },
+ "paulo-barbosa-de-almeida-filho": {
+  "inicioCargo": "19/10/2026",
+  "ato": "Permuta (exercício pleno em Serra Talhada)",
+  "portaria": "3.429/2026",
+  "_fonte": "Portaria PGJ nº 3.358/2026 (05/10/2026) integrou o membro por permuta nacional e o colocou à disposição do Gabinete do PGJ; a Portaria PGJ nº 3.429/2026 (07/10/2026, DOE de 08/10/2026) designou o exercício pleno no 4º PJ de Serra Talhada a partir de 19/10/2026"
+ },
+ "augusto-cesar-vasconcelos-galvao": {
+  "inicioCargo": "19/11/2026",
+  "ato": "Nomeação",
+  "portaria": "3.947/2026",
+  "_fonte": "DOE MPPE de 19/11/2026 — posse na Promotoria de Justiça de Cupira, Portaria PGJ 3.947/2026 (overlay posse_2026-11-19.json)"
+ },
+ "jessica-neves-de-almeida-morais": {
+  "inicioCargo": "19/11/2026",
+  "ato": "Nomeação",
+  "portaria": "3.948/2026",
+  "_fonte": "DOE MPPE de 19/11/2026 — posse na Promotoria de Justiça de Triunfo, Portaria PGJ 3.948/2026 (overlay posse_2026-11-19.json)"
+ },
+ "ozenilda-da-conceicao-neves": {
+  "inicioCargo": "19/11/2026",
+  "ato": "Nomeação",
+  "portaria": "3.949/2026",
+  "_fonte": "DOE MPPE de 19/11/2026 — posse na Promotoria de Justiça de Afrânio, Portaria PGJ 3.949/2026 (overlay posse_2026-11-19.json)"
+ },
+ "mario-henrique-dalmeida-ferreira": {
+  "inicioCargo": "19/11/2026",
+  "ato": "Nomeação",
+  "portaria": "3.950/2026",
+  "_fonte": "DOE MPPE de 19/11/2026 — posse na Promotoria de Justiça de Sanharó, Portaria PGJ 3.950/2026 (overlay posse_2026-11-19.json)"
+ },
+ "flavio-augusto-godoy": {
+  "inicioCargo": "19/11/2026",
+  "ato": "Nomeação",
+  "portaria": "3.951/2026",
+  "_fonte": "DOE MPPE de 19/11/2026 — posse na Promotoria de Justiça de Jurema, Portaria PGJ 3.951/2026 (overlay posse_2026-11-19.json)"
+ },
+ "bruno-luiz-porcino-goncalves-pereira": {
+  "inicioCargo": "19/11/2026",
+  "ato": "Nomeação",
+  "portaria": "3.952/2026",
+  "_fonte": "DOE MPPE de 19/11/2026 — posse na Promotoria de Justiça de Águas Belas, Portaria PGJ 3.952/2026 (overlay posse_2026-11-19.json)"
+ },
+ "domingos-de-araujo-bessa-neto": {
+  "inicioCargo": "19/11/2026",
+  "ato": "Nomeação",
+  "portaria": "3.953/2026",
+  "_fonte": "DOE MPPE de 19/11/2026 — posse na Promotoria de Justiça de Ipubi, Portaria PGJ 3.953/2026 (overlay posse_2026-11-19.json)"
+ },
+ "jessica-de-jesus-almeida": {
+  "inicioCargo": "19/11/2026",
+  "ato": "Nomeação",
+  "portaria": "3.954/2026",
+  "_fonte": "DOE MPPE de 19/11/2026 — posse na Promotoria de Justiça de Itaíba, Portaria PGJ 3.954/2026 (overlay posse_2026-11-19.json)"
+ },
+ "francisco-heriberto-araujo-pereira-neto": {
+  "inicioCargo": "19/11/2026",
+  "ato": "Nomeação",
+  "portaria": "3.955/2026",
+  "_fonte": "DOE MPPE de 19/11/2026 — posse na Promotoria de Justiça de Inajá, Portaria PGJ 3.955/2026 (overlay posse_2026-11-19.json)"
+ },
+ "jessica-louise-bezerra-varela": {
+  "inicioCargo": "19/11/2026",
+  "ato": "Nomeação",
+  "portaria": "3.956/2026",
+  "_fonte": "DOE MPPE de 19/11/2026 — posse na Promotoria de Justiça de Belém do São Francisco, Portaria PGJ 3.956/2026 (overlay posse_2026-11-19.json)"
+ },
+ "tamara-lopes-de-moraes-chezzi": {
+  "inicioCargo": "19/11/2026",
+  "ato": "Nomeação",
+  "portaria": "3.957/2026",
+  "_fonte": "DOE MPPE de 19/11/2026 — posse na Promotoria de Justiça de Orocó, Portaria PGJ 3.957/2026 (overlay posse_2026-11-19.json)"
+ }
 }
