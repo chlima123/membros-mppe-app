@@ -40,7 +40,7 @@ centrado no rosto e grava `fotos/<id>.jpg`, preenchendo o campo `foto` do `datas
 
 São **duas origens** na mesma pasta, com precedência para a primeira:
 
-1. **Acervo Bublup** — retratos com o nome do membro no próprio nome do arquivo (9 aplicados).
+1. **Acervo Bublup** — retratos com o nome do membro no próprio nome do arquivo (16 aplicados).
 2. **Caderno "Membros MPPE" do Evernote** — um arquivo `evernote_<hash>.png` por nota do membro
    (32 aplicados). O nome **não** está no arquivo: vem do título da nota correspondente e vive no
    dicionário `MAP_EVERNOTE`. Um mesmo membro pode aparecer nas duas origens (ex.: Ariano Tercio
@@ -48,8 +48,8 @@ São **duas origens** na mesma pasta, com precedência para a primeira:
 
 - Só entram arquivos que **são foto de rosto**: as duas pastas misturam retratos com PDFs de
   correição, ANEXO II da Corregedoria, prints de jornal/WhatsApp/Diário Oficial e tabelas com
-  vários retratos. Esses ficam no dicionário `SKIP`, com o motivo (hoje: 41 aplicadas,
-  34 ignoradas).
+  vários retratos. Esses ficam no dicionário `SKIP`, com o motivo (hoje: 48 aplicadas pelo
+  script, 37 ignoradas).
 - A miniatura de uma nota do Evernote pode **não** ser o retrato do membro: já apareceu página do
   Diário Oficial, bilhete manuscrito e até **imagem imprópria** (nota "ANTONIO CARLOS ARAUJO",
   marcada no `SKIP` como não publicável). Todo arquivo novo passa por conferência visual antes de
@@ -58,7 +58,11 @@ São **duas origens** na mesma pasta, com precedência para a primeira:
   casos em que o nome do arquivo difere do nome do quadro (ex.: "Carolina Gurgel Maia" ×
   "CAROLINA GURGEL LIMA").
 - Recortes fora do padrão (selfie com duas pessoas, retrato largo) têm ajuste manual em `CROP`.
-- Depois de rodar o script: `python3 build.py` e `python3 validate.py`.
+- Depois de rodar o script: `python3 tools/merge_dataset.py` (restampa `foto` de TODA foto em
+  `fotos/`, inclusive as que entraram por outro caminho) e `python3 build.py`; então `validate.py`.
+- **Limpeza de órfãos**: `fotos_build.py` só apaga arquivo cujo nome não é o id de nenhum
+  registro. Antes ele apagava quem não estava no `MAP` e levou junto as 10 fotos da posse
+  (30/11/2026) — foto de membro pode entrar por posse/overlay, não só pelo `MAP`.
 
 Fotos enviadas pelo usuário não saem do aparelho: ficam em IndexedDB, por membro, e vencem a foto
 do acervo. Se o arquivo da foto do acervo falhar, o avatar volta para as iniciais e a ficha volta
@@ -96,7 +100,7 @@ entradas_2026-11-25_permuta.json # overlay dos permutantes IRANILDO (Arcoverde) 
 contatos_2026-11-24.json # overlay de contato/matrícula por id (quem está fora do AMPPE/export)
 contatos_2026-11-25.json # overlay de contato do permutante de 17/08/2026 (IRANILDO)
 tools/fotos_build.py   # fotos do acervo (Bublup + Evernote) -> fotos/ + campo `foto`
-fotos/                 # 41 fotos 400x400 (avatar e ficha)
+fotos/                 # 58 fotos 400x400 (avatar e ficha; 48 do acervo + 10 da posse de 19/11/2026)
 index.html             # app publicado (gerado)
 manifest.webmanifest   # PWA
 sw.js                  # cache offline (index + ícones + fotos)

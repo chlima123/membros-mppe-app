@@ -1,7 +1,7 @@
 /* Service worker — Membros MPPE
    Navegação: network-first (um deploy novo aparece na primeira abertura online).
    Assets: cache-first. Offline: serve o último index.html em cache + fotos precacheadas. */
-const CACHE_NAME = 'membros-v17';
+const CACHE_NAME = 'membros-v18';
 const BASE_ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ const BASE_ASSETS = [
 ];
 // Fotos do acervo: lista gerada por build.py a partir do campo `foto` do dataset.
 const FOTOS = [
+  "./fotos/alexandre-guilherme-pino-da-silva-filho.jpg",
   "./fotos/ana-clezia-ferreira-nunes.jpg",
   "./fotos/ana-joemia-marques-da-rocha.jpg",
   "./fotos/ana-maria-moura-maranhao-da-fonte.jpg",
@@ -21,10 +22,13 @@ const FOTOS = [
   "./fotos/ariano-tercio-silva-de-aguiar.jpg",
   "./fotos/augusto-cesar-vasconcelos-galvao.jpg",
   "./fotos/bruno-luiz-porcino-goncalves-pereira.jpg",
+  "./fotos/bruno-santacatharina-carvalho-de-lima.jpg",
   "./fotos/camila-mendes-de-santana-coutinho.jpg",
+  "./fotos/camila-veiga-chetto-coutinho.jpg",
   "./fotos/carolina-gurgel-lima.jpg",
   "./fotos/crisley-patrick-tostes.jpg",
   "./fotos/daniel-jose-mesquita-monteiro-dias.jpg",
+  "./fotos/denis-renato-dos-santos-cruz.jpg",
   "./fotos/diogenes-luciano-nogueira-moreira.jpg",
   "./fotos/domingos-de-araujo-bessa-neto.jpg",
   "./fotos/eduardo-leal-dos-santos.jpg",
@@ -49,13 +53,16 @@ const FOTOS = [
   "./fotos/maria-cecilia-soares-tertuliano.jpg",
   "./fotos/mario-henrique-dalmeida-ferreira.jpg",
   "./fotos/milena-de-oliveira-santos-do-carmo.jpg",
+  "./fotos/nycole-sofia-teixeira-rego.jpg",
   "./fotos/ozenilda-da-conceicao-neves.jpg",
+  "./fotos/pamela-guimaraes-rocha.jpg",
   "./fotos/patricia-ferreira-wanderley-de-siqueira-golding.jpg",
   "./fotos/rafael-moreira-steinberger.jpg",
   "./fotos/regina-wanderley-leite-de-almeida.jpg",
   "./fotos/renata-de-lima-landim.jpg",
   "./fotos/rodrigo-amorim-da-silva-santos.jpg",
   "./fotos/romulo-siqueira-franca.jpg",
+  "./fotos/sofia-medes-bezerra-de-carvalho.jpg",
   "./fotos/tamara-lopes-de-moraes-chezzi.jpg",
   "./fotos/themes-jaciara-mergulhao-da-costa.jpg",
   "./fotos/tiago-sales-boulhosa-gonzalez.jpg",

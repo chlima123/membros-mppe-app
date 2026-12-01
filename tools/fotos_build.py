@@ -41,6 +41,14 @@ MAP = {
     "CAMILA MENDES DE SANTANA.png": "CAMILA MENDES DE SANTANA COUTINHO",
     "Carolina Gurgel Maia.jpg": "CAROLINA GURGEL LIMA",
     "Diogenes Luciano Nogueira Moreira.png": "DIÓGENES LUCIANO NOGUEIRA MOREIRA",
+    # lote de 20-21/11/2026 (acervo Bublup)
+    "Alexandre Guilherme Pino da Silva Filho.jpg": "ALEXANDRE GUILHERME PINO DA SILVA FILHO",
+    "Bruno Santacatharina Carvalho de Lima.png": "BRUNO SANTACATHARINA CARVALHO DE LIMA",
+    "Camila Veiga Chetto Coutinho.jpg": "CAMILA VEIGA CHETTO COUTINHO",
+    "Denis Renato dos Santos Cruz.jpg": "DENIS RENATO DOS SANTOS CRUZ",
+    "Nycole Sofia Teixeira Rego.png": "NYCOLE SOFIA TEIXEIRA REGO",
+    "Pamela Guimarães Rocha.png": "PAMELA GUIMARÃES ROCHA",
+    "Sofia Mendes Bezerra de Carvalho.png": "SOFIA MEDES BEZERRA DE CARVALHO",
 }
 
 # 2) caderno "Membros MPPE" do Evernote: cada arquivo e a miniatura da nota do membro
@@ -108,6 +116,7 @@ APELIDOS = {
     "ANDREIA APARECIDA MOURA DO COUTO": "quadro grafa 'MOURA DE COUTO'",
     "MILENA DE OLIVEIRA SANTOS": "quadro acrescenta 'DO CARMO'",
     "LUCIO LUIZ ALMEIDA NETO": "quadro grafa 'LUCIO LUIZ DE ALMEIDA NETO'",
+    "Sofia Mendes Bezerra de Carvalho.png": "quadro grafa 'SOFIA MEDES BEZERRA DE CARVALHO' (erro de digitação do Quadro)",
 }
 
 # arquivo -> (cx, cy, lado) em fracao da largura/altura; ausente = padrao do retrato
@@ -122,6 +131,14 @@ CROP = {
     "Diogenes Luciano Nogueira Moreira.png": (0.33, 0.40, 0.68),
     # selfie com outra pessoa no canto direito: fecha no rosto da promotora
     "evernote_0e77435a9fc19845.png": (0.42, 0.42, 0.80),
+    # lote de 20-21/11/2026: rosto pequeno/baixo no quadro, enquadramento medido na mao
+    # (rosto do Bruno e 21% da altura; Nycole tem o rosto no terco inferior da paisagem)
+    "Bruno Santacatharina Carvalho de Lima.png": (0.436, 0.399, 0.68),
+    "Nycole Sofia Teixeira Rego.png": (0.76, 0.402, 0.39),
+    # retrato 3x4 com o rosto alto: desce a janela para nao cortar a testa
+    "Pamela Guimarães Rocha.png": (0.50, 0.458, 1.0),
+    # close-up com as maos na cabeca: fecha no rosto
+    "Sofia Mendes Bezerra de Carvalho.png": (0.466, 0.567, 0.75),
 }
 
 # arquivos sem foto de rosto (documento/print/tabela) - nao entram no app
@@ -160,6 +177,10 @@ SKIP = {
     "evernote_e81fd99a0cb6d47d.png": "foto de bilhete manuscrito (nao e retrato)",
     "evernote_d33d59caceb69dcf.png": "foto de pagina do Diario Oficial (documento)",
     "evernote_c31bf5e4a61092d4.png": "IMAGEM IMPROPRIA na nota do Evernote (nudez) - nao publicar",
+    # lote de 20-21/11/2026
+    "Carolina Gurgel Lima.png": "foto de praia (nao e retrato 3x4); o retrato formal 'Carolina Gurgel Maia.jpg' ja cobre CAROLINA GURGEL LIMA",
+    "Igor Couto Vieira.jpg": "retrato de IGOR COUTO VIEIRA, fora do Quadro Geral (Mirandiba hoje com Leandro Leitao Noronha)",
+    "Jessica Maria Xavier de Sá.png": "retrato de JESSICA MARIA XAVIER DE SÁ BERTOLDO, fora do Quadro Geral (foto espontanea com coracao grafico e outra pessoa)",
 }
 
 
@@ -225,8 +246,12 @@ def main() -> int:
         aplicados.add(membro["id"])
         feitos.append((membro["nome"], f"{arq} [{fonte}] -> {destino.name}"))
 
-    # remove fotos orfas (arquivo que nao corresponde mais a nenhum registro)
-    validos = {Path(m["foto"]).name for m in data if m.get("foto")}
+    # remove fotos orfas: arquivo cujo nome nao e o id de NENHUM registro do dataset.
+    # Atencao: foto de membro que entrou por outro caminho (posse/overlay) tem o id no nome
+    # e NAO esta no MAP; apagar por "sem campo foto" some com ela (aconteceu em 30/11/2026
+    # com as 10 fotos da posse de 19/11).
+    ids_validos = {m["id"] + ".jpg" for m in data}
+    validos = {Path(m["foto"]).name for m in data if m.get("foto")} | ids_validos
     for f in OUT_DIR.glob("*.jpg"):
         if f.name not in validos:
             f.unlink()
