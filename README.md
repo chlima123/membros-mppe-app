@@ -18,7 +18,7 @@ telefone com link de WhatsApp, e-mail, foto do acervo (quando existe) e foto 3×
 | telefone + WhatsApp | AMPPE 2026 (558 registros), com a Corregedoria-Geral como fallback; os 11 empossados de 19/11/2026 vêm do Diretório de contatos da posse (MPPE/Gestão de Pessoas, 19/11/2026 — matrícula, promotoria, telefone e foto), aplicado pelo overlay `contatos_2026-11-25.json`; os permutantes de 06/10/2026 e de 17/08/2026 também entram por overlay (o mesmo overlay corrige a matrícula de quem a fonte de contato não trouxe) |
 | e-mail | export do diretório de usuários MPPE (30/01/2026, 469 registros) |
 | nascimento, antiguidade, carreira | listas de antiguidade do CSMP (data-base 14/10/2026) |
-| `foto` | acervo Bublup + caderno do Evernote — `fotos/<id>.jpg` |
+| `foto` | acervo Bublup + caderno do Evernote + diretório da posse de 19/11/2026 + montagens da turma 3 do estágio probatório (30/11/2026) — `fotos/<id>.jpg` |
 
 `build_dataset.py` reconstrói o `dataset.json` a partir das fontes (roda no Mac, com o vault montado).
 Quem tomou posse **depois** do retrato do Quadro — ou entrou por permuta nacional e deixou o cargo como
@@ -64,6 +64,19 @@ São **duas origens** na mesma pasta, com precedência para a primeira:
   registro. Antes ele apagava quem não estava no `MAP` e levou junto as 10 fotos da posse
   (30/11/2026) — foto de membro pode entrar por posse/overlay, não só pelo `MAP`.
 
+### Turma 3 do estágio probatório (16 promotores)
+
+`tools/fotos_turma3.py` cobre o lote que chegou como **6 montagens de tabela** (`NOME | IMAGEM`,
+três retratos por imagem), guardadas em
+`~/Documents/ChatGPT/hermes_apps_factory/fotos_mppe_turma3_2026`. Diferente do `fotos_build.py`,
+que trata um arquivo = uma pessoa, aqui cada arquivo tem 1–3 células: o script traz a coluna da
+foto (`x0/x1`) e as faixas de linha (`y0/y1`) de cada montagem, recorta a margem branca/borda da
+tabela e fecha o quadrado com `lado = min(largura, altura)` a 32% da altura (padrão dos retratos
+3×4). Grava nos **dois** apps: `fotos/` deste repo e `fotos/` do
+`estagio-probatorio-turma3-2026` (Vercel), que assim publicam a mesma foto.
+`python3 tools/fotos_turma3.py --check` compara o disco com o recorte (idempotência; a comparação
+tolera até 32 níveis de diferença por causa do JPEG q=86, mas acusa deslocamento de enquadramento).
+
 Fotos enviadas pelo usuário não saem do aparelho: ficam em IndexedDB, por membro, e vencem a foto
 do acervo. Se o arquivo da foto do acervo falhar, o avatar volta para as iniciais e a ficha volta
 para o placeholder (nada de imagem quebrada).
@@ -72,7 +85,9 @@ para o placeholder (nada de imagem quebrada).
 
 - 470 membros (não 544 cargos: 74 estão vagos)
 - 469 com telefone; 469 com link de WhatsApp; 451 com e-mail
-- 51 com foto do acervo (9 do Bublup + 32 do caderno do Evernote + 10 do diretório da posse de 19/11/2026; JÉSSICA DE JESUS ALMEIDA é a única dos 11 sem foto no material); os demais mostram as iniciais no avatar
+- 74 com foto do acervo (48 do acervo Bublup/Evernote + 10 do diretório da posse de 19/11/2026 +
+  16 da turma 3 do estágio probatório, enviadas em 30/11/2026; JÉSSICA DE JESUS ALMEIDA é a única
+  dos 11 empossados sem foto no material); os demais mostram as iniciais no avatar
 - 11 telefones marcados **não confirmados** (6 com número repetido em mais de um cadastro na fonte +
   5 empossados cujo contato o diretório da posse assinala com asterisco, por ter sido atribuído a partir de
   apelido/nome abreviado: Ozenilda da Conceição Neves, Jéssica de Jesus Almeida, Francisco Heriberto Araújo
@@ -100,11 +115,12 @@ entradas_2026-11-25_permuta.json # overlay dos permutantes IRANILDO (Arcoverde) 
 contatos_2026-11-24.json # overlay de contato/matrícula por id (quem está fora do AMPPE/export)
 contatos_2026-11-25.json # overlay de contato do permutante de 17/08/2026 (IRANILDO)
 tools/fotos_build.py   # fotos do acervo (Bublup + Evernote) -> fotos/ + campo `foto`
-fotos/                 # 58 fotos 400x400 (avatar e ficha; 48 do acervo + 10 da posse de 19/11/2026)
+tools/fotos_turma3.py  # fotos da turma 3 (montagens NOME|IMAGEM) -> fotos/ dos dois apps
+fotos/                 # 74 fotos 400x400 (avatar e ficha; 48 do acervo + 10 da posse + 16 da turma 3)
 index.html             # app publicado (gerado)
 manifest.webmanifest   # PWA
 sw.js                  # cache offline (index + ícones + fotos)
-validate.py            # validação em navegador real (Playwright, perfil iPhone; MPPE_SENHA=<senha> testa o portão)
+validate.py            # validação em navegador real (Playwright, perfil iPhone; MPPE_SENHA=<senha> testa o portão, MPPE_APP_BASE=<url> troca o alvo)
 icon-180.png / icon-512.png
 ```
 

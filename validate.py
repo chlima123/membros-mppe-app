@@ -5,7 +5,9 @@ from playwright.sync_api import sync_playwright
 
 ROOT = "/Users/chlima/vercel-deploys/membros-mppe-app"
 PORT = 8791
-BASE = f"http://localhost:{PORT}/"
+# Neste Mac o loopback IPv4 (127.0.0.1) trava em portas altas; o serviço responde em [::1].
+# Passe MPPE_APP_BASE para validar contra outra URL (ex.: http://[::1]:8791/ ou o Pages).
+BASE = os.environ.get("MPPE_APP_BASE", f"http://localhost:{PORT}/")
 
 data = json.load(open(f"{ROOT}/dataset.json", encoding="utf-8"))
 EXP_TOTAL = len(data)
