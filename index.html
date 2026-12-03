@@ -1670,7 +1670,8 @@ const DATA = [{"id":"adalberto-mendes-pinto-vieira","nome":"ADALBERTO MENDES PIN
   }
 
   // --- WhatsApp: wa.me abre a WEB; o app desktop do macOS so registra o esquema whats: ---
-  // Numero com DDI para o esquema nativo: https://wa.me/5581999768606 -> 5581999768606
+  // Numero com DDI para o esquema nativo: https://wa.me/5581987159442 -> 5581987159442
+  // (nao use numero de membro com JID legado de 8 digitos neste exemplo)
   function waNumber(wa) {
     const raw = String(wa || '').replace(/\D/g, '');
     if (raw.length > 11 && raw.indexOf('55') === 0) return raw;
