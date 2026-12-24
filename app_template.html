@@ -1531,6 +1531,12 @@
             <p class="atuacao-text" id="sheet-atuacao"></p>
           </div>
 
+          <div class="sheet-card" id="sheet-pessoal-card" hidden>
+            <p class="card-label">Vida pessoal</p>
+            <div class="info-rows" id="sheet-pessoal-rows"></div>
+            <p class="card-note" id="sheet-pessoal-note" hidden></p>
+          </div>
+
           <div class="sheet-card">
             <p class="card-label">Telefone</p>
             <div id="sheet-phone-content">
@@ -1898,6 +1904,9 @@ const DATA = __DATA_JSON__;
   const sheetEntrancia = document.getElementById('sheet-entrancia');
   const sheetAtuacaoCard = document.getElementById('sheet-atuacao-card');
   const sheetAtuacao = document.getElementById('sheet-atuacao');
+  const sheetPessoalCard = document.getElementById('sheet-pessoal-card');
+  const sheetPessoalRows = document.getElementById('sheet-pessoal-rows');
+  const sheetPessoalNote = document.getElementById('sheet-pessoal-note');
 
   const sheetPhoneContent = document.getElementById('sheet-phone-content');
   const sheetPhoneText = document.getElementById('sheet-phone-text');
@@ -2456,6 +2465,42 @@ const DATA = __DATA_JSON__;
     } else {
       sheetCarreiraNote.textContent = '';
       sheetCarreiraNote.hidden = true;
+    }
+
+    // --- Vida pessoal (overlay manual pessoal.json) ---
+    const pessoal = m.pessoal && typeof m.pessoal === 'object' ? m.pessoal : null;
+    if (pessoal) {
+      const linhasPessoais = [];
+      const esposa = String(pessoal.esposa || '').trim();
+      const esposo = String(pessoal.esposo || '').trim();
+      const filhosLista = (Array.isArray(pessoal.filhos) ? pessoal.filhos : [pessoal.filhos])
+        .map(function (f) { return String(f || '').trim(); })
+        .filter(Boolean);
+      if (esposa) linhasPessoais.push(['Esposa', esposa]);
+      if (esposo) linhasPessoais.push(['Esposo', esposo]);
+      if (filhosLista.length === 1) linhasPessoais.push(['Filho', filhosLista[0]]);
+      if (filhosLista.length > 1) linhasPessoais.push(['Filhos', filhosLista.join(', ')]);
+      if (linhasPessoais.length > 0) {
+        sheetPessoalRows.innerHTML = linhasPessoais.map(function (l) {
+          return '<div class="info-row"><span class="info-key">' + escapeHtml(l[0]) +
+            '</span><span class="info-val">' + escapeHtml(l[1]) + '</span></div>';
+        }).join('');
+        const notaPessoal = String(pessoal.nota || '').trim();
+        if (notaPessoal) {
+          sheetPessoalNote.textContent = notaPessoal;
+          sheetPessoalNote.hidden = false;
+        } else {
+          sheetPessoalNote.textContent = '';
+          sheetPessoalNote.hidden = true;
+        }
+        sheetPessoalCard.hidden = false;
+      } else {
+        sheetPessoalRows.innerHTML = '';
+        sheetPessoalCard.hidden = true;
+      }
+    } else {
+      sheetPessoalRows.innerHTML = '';
+      sheetPessoalCard.hidden = true;
     }
 
     const phone = String(m.telefone || '').trim();

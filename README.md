@@ -114,6 +114,8 @@ entradas_2026-10-06_permuta.json # overlay da entrada por permuta nacional (MPMG
 entradas_2026-11-25_permuta.json # overlay dos permutantes IRANILDO (Arcoverde) e PAULO BARBOSA (Serra Talhada)
 contatos_2026-11-24.json # overlay de contato/matrícula por id (quem está fora do AMPPE/export)
 contatos_2026-11-25.json # overlay de contato do permutante de 17/08/2026 (IRANILDO)
+pessoal.json           # overlay de vida pessoal (família) por id -- manual, sem fonte documental
+pessoal_apply.py       # aplica pessoal.json ao dataset.json (rodar entre build_dataset.py e build.py)
 tools/fotos_build.py   # fotos do acervo (Bublup + Evernote) -> fotos/ + campo `foto`
 tools/fotos_turma3.py  # fotos da turma 3 (montagens NOME|IMAGEM) -> fotos/ dos dois apps
 fotos/                 # 74 fotos 400x400 (avatar e ficha; 48 do acervo + 10 da posse + 16 da turma 3)
@@ -123,6 +125,15 @@ sw.js                  # cache offline (index + ícones + fotos)
 validate.py            # validação em navegador real (Playwright, perfil iPhone; MPPE_SENHA=<senha> testa o portão, MPPE_APP_BASE=<url> troca o alvo)
 icon-180.png / icon-512.png
 ```
+
+## Vida pessoal (overlay manual)
+
+O cartão **Vida pessoal** da ficha (esposa/esposo, filho(s) e uma nota) só aparece para quem está no
+`pessoal.json` — `{ "<id>": { "esposa": "...", "filhos": ["..."], "nota": "..." } }`. É dado informado
+pelo Charles, **sem fonte documental**, então fica fora do `build_dataset.py` (que reconstrói o dataset
+a partir das fontes oficiais) e entra por `pessoal_apply.py`, que reescreve o campo `pessoal` de todos os
+registros a partir do overlay e falha alto se um id não existir no dataset. Ordem de build:
+`build_dataset.py` → `pessoal_apply.py` → `build.py`.
 
 ## Portão de senha
 
